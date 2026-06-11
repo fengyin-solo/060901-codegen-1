@@ -8,6 +8,7 @@ import type { Topic, TopicType, TopicTemplate } from '@/types'
 import { TOPIC_COLORS, TOPIC_EMOJIS } from '@/types'
 import TopicCard from '@/components/TopicCard.vue'
 import MemberAvatar from '@/components/MemberAvatar.vue'
+import SharePoster from '@/components/SharePoster.vue'
 import { copyToClipboard, getDaysRemaining } from '@/utils/helpers'
 
 const route = useRoute()
@@ -22,6 +23,7 @@ const authorName = ref('')
 const showAddTopic = ref(false)
 const copySuccess = ref(false)
 const selectedTemplate = ref<TopicTemplate | null>(null)
+const showSharePoster = ref(false)
 
 const roomId = computed(() => route.params.id as string)
 
@@ -179,6 +181,14 @@ const goToGame = () => {
               >
                 ⏰ {{ expirationWarning }}
               </span>
+
+              <button
+                class="text-xs px-3 py-1 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:opacity-90 transition-opacity flex items-center gap-1"
+                @click="showSharePoster = true"
+              >
+                <span>🖼️</span>
+                <span>分享海报</span>
+              </button>
             </div>
           </div>
           
@@ -381,6 +391,13 @@ const goToGame = () => {
         </div>
       </div>
     </div>
+
+    <SharePoster
+      v-if="currentRoom"
+      :visible="showSharePoster"
+      :room="currentRoom"
+      @close="showSharePoster = false"
+    />
 
     <div 
       v-if="copySuccess"
